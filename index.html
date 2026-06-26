@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<!-- Personal homepage. Clean academic template (Lato font, blue links). -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harshal Mishra</title>
+  <meta name="description" content="Harshal Mishra — incoming undergraduate at IIT Delhi. AI, programming, and building things.">
+
+  <!-- Open Graph (nice link previews when shared) -->
+  <meta property="og:title" content="Harshal Mishra">
+  <meta property="og:description" content="Incoming undergraduate at IIT Delhi · AI & Programming">
+  <meta property="og:type" content="website">
+
+  <!-- Load the Lato font from Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+
+  <!-- ===== STYLING ===== -->
+  <style>
+    :root {
+      --ink: #1a1a1a;
+      --muted: #5b5b5b;
+      --faint: #888;
+      --link: #1772d0;
+      --link-hover: #f09228;
+      --line: #ebedf0;
+      --line-soft: #f3f4f6;
+      --accent-bg: #f0f6ff;
+      --accent-border: #d7e6fb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', Verdana, Helvetica, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: var(--ink);
+      background: #ffffff;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 56px 24px 90px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Links: blue, turning orange on hover (academic-template style) */
+    a { color: var(--link); text-decoration: none; transition: color .15s ease; }
+    a:hover, a:focus { color: var(--link-hover); }
+
+    /* Top area: name + intro on the left, photo on the right */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      margin-bottom: 8px;
+    }
+    .header-text { flex: 1; min-width: 0; }
+    .name {
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .tagline { color: var(--muted); font-size: 16.5px; }
+
+    /* Placeholder photo: a circle with initials. Swap for a real photo later. */
+    .photo {
+      width: 152px;
+      height: 152px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #eef2f7, #e3e9f1);
+      border: 1px solid #d7dce2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      font-weight: 900;
+      color: #9aa4b2;
+      letter-spacing: 2px;
+      object-fit: cover;
+    }
+
+    .contact { margin-top: 14px; font-size: 15px; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .contact a { position: relative; }
+
+    h2 {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      margin: 44px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    p { margin-bottom: 14px; }
+    p:last-child { margin-bottom: 0; }
+    ul { margin: 0 0 14px 20px; }
+    li { margin-bottom: 6px; }
+
+    .lead { font-size: 16px; }
+
+    /* Test scores: clean exam -> result rows */
+    .scores { list-style: none; margin: 0; max-width: 480px; }
+    .scores li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .scores li:last-child { border-bottom: none; }
+    .scores .exam { color: var(--muted); }
+    .scores .result { font-weight: 700; color: var(--ink); white-space: nowrap; }
+
+    /* Interest chips */
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+    .tags li {
+      margin: 0;
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      color: var(--link);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .tags li:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(23,114,208,.12); }
+
+    /* "Currently" list with dash bullets */
+    .now { list-style: none; margin: 0; padding: 0; }
+    .now li { display: flex; gap: 12px; padding: 5px 0; }
+    .now .ic { flex-shrink: 0; width: 14px; color: var(--link); font-weight: 700; }
+
+    /* "In the making" placeholder block */
+    .placeholder {
+      border: 1px dashed #d4dae2;
+      border-radius: 12px;
+      padding: 30px 26px;
+      text-align: center;
+      background: #fafbfc;
+    }
+    .placeholder .badge {
+      display: inline-block;
+      font-size: 11px; font-weight: 700; letter-spacing: .9px; text-transform: uppercase;
+      color: var(--link-hover);
+      background: #fff4e8;
+      border: 1px solid #fbe3c7;
+      padding: 4px 13px; border-radius: 999px;
+      margin-bottom: 11px;
+    }
+    .placeholder p { color: var(--muted); margin: 0; font-size: 14.5px; }
+
+    /* Links list */
+    .links { list-style: none; margin: 0; padding: 0; }
+    .links li { padding: 4px 0; }
+    .links .todo { color: var(--faint); font-style: italic; font-size: 13.5px; }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--faint);
+      font-size: 13px;
+    }
+
+    /* Gentle fade-in on load */
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal { opacity: 0; transform: translateY(8px); animation: rise .6s ease forwards; }
+      @keyframes rise { to { opacity: 1; transform: none; } }
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 40px 20px 70px; }
+      .header { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .photo { width: 120px; height: 120px; font-size: 38px; }
+      .name { font-size: 30px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== TOP: name, tagline, contact links, photo ===== -->
+  <header class="header reveal">
+    <div class="header-text">
+      <h1 class="name">Harshal Mishra</h1>
+      <div class="tagline">Incoming Undergraduate at IIT Delhi · AI &amp; Programming</div>
+      <nav class="contact">
+        <a href="mailto:harshalpunjmishra@gmail.com">Email</a>
+        <a href="https://github.com/harshal-mishra" target="_blank" rel="noopener">GitHub</a>
+        <!-- TODO: add real URLs when ready -->
+        <a href="#" rel="noopener">LinkedIn</a>
+        <a href="#" rel="noopener">Twitter / X</a>
+        <a href="#" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+    <img class="photo" src="photo.jpg" alt="Harshal Mishra" width="152" height="152">
+  </header>
+
+  <!-- ===== ABOUT ===== -->
+  <h2>About</h2>
+  <p class="lead">
+    I'm Harshal, a student from Noida and an incoming undergraduate at
+    <strong>IIT Delhi</strong> (Class of 2030). I finished Class 12 at Ryan
+    International School in 2026.
+  </p>
+  <p>
+    I'm interested in AI, engineering, and finance. This is my personal site,
+    where I'll share what I'm working on.
+  </p>
+
+  <!-- ===== NEWS ===== -->
+  <h2>News</h2>
+  <div class="placeholder">
+    <span class="badge">In the making</span>
+    <p>Updates will be posted here.</p>
+  </div>
+
+  <!-- ===== CURRENTLY ===== -->
+  <h2>Currently</h2>
+  <ul class="now">
+    <li><span class="ic">→</span> Starting my undergraduate studies at IIT Delhi</li>
+    <li><span class="ic">→</span> Learning more about AI</li>
+    <li><span class="ic">→</span> Reading and picking up new things</li>
+  </ul>
+
+  <!-- ===== TEST SCORES ===== -->
+  <h2>Test Scores</h2>
+  <ul class="scores">
+    <li><span class="exam">JEE Advanced 2026</span><span class="result">AIR 3478</span></li>
+    <li><span class="exam">JEE Main 2026</span><span class="result">AIR 2077</span></li>
+    <li><span class="exam">Class 12 — CBSE 2026</span><span class="result">96.6%</span></li>
+    <li><span class="exam">Class 10 — CBSE 2024</span><span class="result">95.5%</span></li>
+  </ul>
+
+  <!-- ===== PROJECTS ===== -->
+  <h2>Projects</h2>
+  <div class="placeholder">
+    <span class="badge">In the making</span>
+    <p>Projects will be added here.</p>
+  </div>
+
+  <!-- ===== INTERESTS ===== -->
+  <h2>Interests</h2>
+  <ul class="tags">
+    <li>Artificial Intelligence</li>
+    <li>Engineering</li>
+    <li>Finance</li>
+    <li>Coding &amp; Programming</li>
+    <li>Mathematics &amp; Problem-Solving</li>
+    <li>Tech &amp; Startups</li>
+  </ul>
+
+  <!-- ===== BEYOND THE CLASSROOM (placeholder — fill in real hobbies later) ===== -->
+  <h2>Beyond the Classroom</h2>
+  <p>
+    Outside of academics, I play <strong>football</strong> and
+    <strong>badminton</strong>, and I've recently gotten into
+    <strong>cycling</strong> and the <strong>gym</strong>. I also enjoy
+    <strong>chess</strong>, and I type fast — around <strong>150 WPM</strong>.
+  </p>
+
+  <!-- ===== LINKS ===== -->
+  <h2>Links</h2>
+  <ul class="links">
+    <li><a href="https://github.com/harshal-mishra" target="_blank" rel="noopener">GitHub</a></li>
+    <li><a href="mailto:harshalpunjmishra@gmail.com">Email</a></li>
+    <li><a href="#" rel="noopener">LinkedIn</a> <span class="todo">— coming soon</span></li>
+    <li><a href="#" rel="noopener">Twitter / X</a> <span class="todo">— coming soon</span></li>
+    <li><a href="#" rel="noopener">Instagram</a> <span class="todo">— coming soon</span></li>
+  </ul>
+
+  <footer>
+    © 2026 Harshal Mishra · Built with HTML &amp; CSS
+  </footer>
+
+</body>
+</html>
