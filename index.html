@@ -68,7 +68,7 @@
     }
     .tagline { color: var(--muted); font-size: 16.5px; }
 
-    /* Placeholder photo: a circle with initials. Swap for a real photo later. */
+    /* Profile photo */
     .photo {
       width: 152px;
       height: 152px;
@@ -156,6 +156,13 @@
     }
     .placeholder p { color: var(--muted); margin: 0; font-size: 14.5px; }
 
+    /* News: date column + text */
+    .news { list-style: none; margin: 0; padding: 0; }
+    .news li { display: flex; gap: 18px; padding: 6px 0; }
+    .news .date { flex-shrink: 0; width: 72px; color: var(--faint); font-size: 14px; padding-top: 1px; }
+
+    .courses { color: var(--muted); font-size: 14px; margin-top: 10px; max-width: 600px; }
+
     /* Links list */
     .links { list-style: none; margin: 0; padding: 0; }
     .links li { padding: 4px 0; }
@@ -194,13 +201,10 @@
       <nav class="contact">
         <a href="mailto:harshalpunjmishra@gmail.com">Email</a>
         <a href="https://github.com/harshal-mishra" target="_blank" rel="noopener">GitHub</a>
-        <!-- TODO: add real URLs when ready -->
-        <a href="#" rel="noopener">LinkedIn</a>
-        <a href="#" rel="noopener">Twitter / X</a>
-        <a href="#" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/in/harshal-mishra-a69454419/" target="_blank" rel="noopener">LinkedIn</a>
       </nav>
     </div>
-    <img class="photo" src="photo.jpg" alt="Harshal Mishra" width="152" height="152">
+    <img class="photo" src="photo.jpg?v=2" alt="Harshal Mishra" width="152" height="152">
   </header>
 
   <!-- ===== ABOUT ===== -->
@@ -211,25 +215,31 @@
     International School in 2026.
   </p>
   <p>
-    Right now I'm in my first semester, working through calculus, programming,
-    electrical engineering, and chemistry. This is my personal site, where I'll
-    share what I'm learning and working on.
+    I've just finished my first semester and I'm on winter break before Semester 2 begins in January. This is my
+    personal site, where I share what I'm learning and working on.
   </p>
 
   <!-- ===== NEWS ===== -->
   <h2>News</h2>
-  <div class="placeholder">
-    <span class="badge">In the making</span>
-    <p>Updates will be posted here.</p>
-  </div>
+  <ul class="news">
+    <li><span class="date">Dec 2026</span><span>Finished my first semester at IIT Delhi.</span></li>
+    <li><span class="date">Jul 2026</span><span>Started my B.Tech at <strong>IIT Delhi</strong>.</span></li>
+  </ul>
 
   <!-- ===== CURRENTLY ===== -->
   <h2>Currently</h2>
   <ul class="now">
-    <li><span class="ic">→</span> Semester 1 at IIT Delhi — Calculus (MTL1001), Introduction to Programming (COL1000), Introduction to Electrical Engineering (ELL1000), and Chemistry (CML1001)</li>
-    <li><span class="ic">→</span> Getting comfortable with proof-writing in analysis</li>
+    <li><span class="ic">→</span> Winter break after Semester 1</li>
+    <li><span class="ic">→</span> Semester 2 at IIT Delhi starts in January 2027</li>
     <li><span class="ic">→</span> Reading and picking up new things</li>
   </ul>
+
+  <!-- ===== ACADEMICS ===== -->
+  <h2>Academics</h2>
+  <ul class="scores">
+    <li><span class="exam">IIT Delhi — Semester 1 (2026-27)</span><span class="result">SGPA 10.0 / 10</span></li>
+  </ul>
+  <p class="courses">Calculus (MTL1001) · Introduction to Programming (COL1000) · Introduction to Electrical Engineering (ELL1000) · Chemistry (CML1001) · Chemistry Lab (CMP1000)</p>
 
   <!-- ===== TEST SCORES ===== -->
   <h2>Test Scores</h2>
@@ -272,9 +282,7 @@
   <ul class="links">
     <li><a href="https://github.com/harshal-mishra" target="_blank" rel="noopener">GitHub</a></li>
     <li><a href="mailto:harshalpunjmishra@gmail.com">Email</a></li>
-    <li><a href="#" rel="noopener">LinkedIn</a> <span class="todo">— coming soon</span></li>
-    <li><a href="#" rel="noopener">Twitter / X</a> <span class="todo">— coming soon</span></li>
-    <li><a href="#" rel="noopener">Instagram</a> <span class="todo">— coming soon</span></li>
+    <li><a href="https://www.linkedin.com/in/harshal-mishra-a69454419/" target="_blank" rel="noopener">LinkedIn</a></li>
   </ul>
 
   <footer>
