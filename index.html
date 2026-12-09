@@ -163,6 +163,13 @@
 
     .courses { color: var(--muted); font-size: 14px; margin-top: 10px; max-width: 600px; }
 
+    /* Project card */
+    .project { border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; }
+    .project-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+    .project-title { font-weight: 700; font-size: 16.5px; }
+    .project-date { color: var(--faint); font-size: 13.5px; white-space: nowrap; }
+    .project p { color: var(--muted); font-size: 14.5px; margin: 0; }
+
     /* Links list */
     .links { list-style: none; margin: 0; padding: 0; }
     .links li { padding: 4px 0; }
@@ -210,12 +217,16 @@
   <!-- ===== ABOUT ===== -->
   <h2>About</h2>
   <p class="lead">
-    I'm Harshal, a student from Noida and a first-year undergraduate at
+    I'm Harshal, from Noida, and a first-year undergraduate at
     <strong>IIT Delhi</strong> (Class of 2030).
   </p>
   <p>
-    I've just finished my first semester and I'm on winter break before Semester 2 begins in January. This is my
-    personal site, where I share what I'm learning and working on.
+    I enjoy maths and programming, and I'm interested in AI, finance, and the
+    world of tech and startups. I like understanding how things work, whether
+    that's a proof, a circuit, or a piece of code.
+  </p>
+  <p>
+    This is my personal site, where I share what I'm learning and building.
   </p>
 
   <!-- ===== NEWS ===== -->
@@ -251,9 +262,12 @@
 
   <!-- ===== PROJECTS ===== -->
   <h2>Projects</h2>
-  <div class="placeholder">
-    <span class="badge">In the making</span>
-    <p>Projects will be added here.</p>
+  <div class="project">
+    <div class="project-head">
+      <span class="project-title">Rain Detector</span>
+      <span class="project-date">Nov 2026</span>
+    </div>
+    <p>A circuit that senses rain and switches a wiper motor on and off. An LM358 op-amp compares the sensor voltage with a reference, and a 2N2222 transistor drives the 12 V motor. Built as a team of three for the Electrical Engineering lab (ELL1000).</p>
   </div>
 
   <!-- ===== INTERESTS ===== -->
